@@ -61,6 +61,12 @@
       transform: translateY(100px);
     }
 
+    /* Hayley — shifted up to reveal the lower shapes */
+    .bg.is-hayley .bg-e1-pos, .bg.is-hayley .bg-e2-pos, .bg.is-hayley .bg-e3-pos,
+    .bg.is-hayley .bg-e4-pos, .bg.is-hayley .bg-e5-pos, .bg.is-hayley .bg-e6-pos {
+      transform: translateY(-320px);
+    }
+
     /* ── Background fill color transitions ── */
     .bg-e1 ellipse, .bg-e2 ellipse, .bg-e3 ellipse,
     .bg-e4 ellipse, .bg-e5 ellipse, .bg-e6 ellipse {
@@ -76,6 +82,11 @@
     .bg.is-alexandra .bg-e1 ellipse, .bg.is-alexandra .bg-e4 ellipse { fill: #FBFBFF; }
     .bg.is-alexandra .bg-e2 ellipse, .bg.is-alexandra .bg-e5 ellipse { fill: #F69A1B; }
     .bg.is-alexandra .bg-e3 ellipse, .bg.is-alexandra .bg-e6 ellipse { fill: #E35A04; }
+
+    /* Hayley colors */
+    .bg.is-hayley .bg-e1 ellipse, .bg.is-hayley .bg-e4 ellipse { fill: #E9D5FF; }
+    .bg.is-hayley .bg-e2 ellipse, .bg.is-hayley .bg-e5 ellipse { fill: #A855F7; }
+    .bg.is-hayley .bg-e3 ellipse, .bg.is-hayley .bg-e6 ellipse { fill: #6D28D9; }
 
     .bg-e1, .bg-e4 { opacity: 0.65; }
 
@@ -386,6 +397,7 @@
       will-change: transform;
     }
 
+    .voice.is-small                 { width: 120px; }
     .voice.is-small .voice-svg-wrap { width: 120px; height: 120px; }
     .voice.is-small .voice-svg      { width: 120px; height: 120px; }
 
@@ -403,6 +415,7 @@
     .voice:nth-child(1) .voice-svg { animation-delay: 0.5s; }
     .voice:nth-child(2) .voice-svg { animation-delay: 0.72s; }
     .voice:nth-child(3) .voice-svg { animation-delay: 0.64s; }
+    .voice:nth-child(4) .voice-svg { animation-delay: 0.58s; }
 
     .voice__name {
       font-family: 'Inter', sans-serif;
@@ -417,6 +430,7 @@
     .voice:nth-child(1) .voice__name { animation-delay: 1.2s; }
     .voice:nth-child(2) .voice__name { animation-delay: 1.35s; }
     .voice:nth-child(3) .voice__name { animation-delay: 1.28s; }
+    .voice:nth-child(4) .voice__name { animation-delay: 1.24s; }
 
     .voice:hover .voice__name {
       color: #fff;
@@ -1342,7 +1356,7 @@
     </button>
     <div class="voice-orb__label">
       <img class="voice-orb__thumb" src="joshua-sm.svg" alt="">
-      <span class="voice-orb__name">Joshua</span>
+      <span class="voice-orb__name">Heather</span>
     </div>
   </div>
 
@@ -1420,28 +1434,36 @@
 
   <div class="voices">
 
-    <!-- Joshua -->
+    <!-- Heather -->
     <div class="voice">
       <div class="voice-svg-wrap">
-        <img class="voice-svg" src="joshua-crisp.svg" alt="Joshua">
+        <img class="voice-svg" src="joshua-crisp.svg" alt="Heather">
       </div>
-      <span class="voice__name">Joshua</span>
+      <span class="voice__name">Heather</span>
     </div>
 
-    <!-- Andrew -->
+    <!-- Drew -->
     <div class="voice">
       <div class="voice-svg-wrap">
-        <img class="voice-svg" src="andrew-crisp.svg" alt="Andrew">
+        <img class="voice-svg" src="andrew-crisp.svg" alt="Drew">
       </div>
-      <span class="voice__name">Andrew</span>
+      <span class="voice__name">Drew</span>
     </div>
 
-    <!-- Alexandra -->
+    <!-- Alexis -->
     <div class="voice">
       <div class="voice-svg-wrap">
-        <img class="voice-svg" src="alexandra-crisp.svg" alt="Alexandra">
+        <img class="voice-svg" src="alexandra-crisp.svg" alt="Alexis">
       </div>
-      <span class="voice__name">Alexandra</span>
+      <span class="voice__name">Alexis</span>
+    </div>
+
+    <!-- Hayley -->
+    <div class="voice">
+      <div class="voice-svg-wrap">
+        <img class="voice-svg" src="hayley-crisp.svg" alt="Hayley">
+      </div>
+      <span class="voice__name">Hayley</span>
     </div>
 
   </div>
@@ -1450,6 +1472,7 @@
     const joshua   = document.querySelector('.voice:nth-child(1)');
     const andrew   = document.querySelector('.voice:nth-child(2)');
     const alexandra = document.querySelector('.voice:nth-child(3)');
+    const hayley   = document.querySelector('.voice:nth-child(4)');
     const bg = document.querySelector('.bg');
     const cta = document.querySelector('.cta');
     const voices = document.querySelector('.voices');
@@ -1615,9 +1638,10 @@
 
     function setBgVoice(voice) {
       bg.classList.add('is-active');
-      bg.classList.remove('is-andrew', 'is-alexandra');
+      bg.classList.remove('is-andrew', 'is-alexandra', 'is-hayley');
       if (voice === 'andrew')   bg.classList.add('is-andrew');
       if (voice === 'alexandra') bg.classList.add('is-alexandra');
+      if (voice === 'hayley')    bg.classList.add('is-hayley');
     }
 
     joshua.addEventListener('click', () => selectVoice('joshua'));
@@ -1627,9 +1651,10 @@
     const orbName  = document.querySelector('.voice-orb__name');
 
     const voiceData = {
-      andrew:   { thumb: 'andrew-sm.svg',   name: 'Andrew' },
-      alexandra:{ thumb: 'alexandra-sm.svg', name: 'Alexandra' },
-      joshua:   { thumb: 'joshua-sm.svg',    name: 'Joshua' },
+      joshua:   { thumb: 'joshua-sm.svg',    name: 'Heather' },
+      andrew:   { thumb: 'andrew-sm.svg',    name: 'Drew' },
+      alexandra:{ thumb: 'alexandra-sm.svg', name: 'Alexis' },
+      hayley:   { thumb: 'hayley-crisp.svg', name: 'Hayley' },
     };
 
     function selectVoice(voice) {
@@ -1742,6 +1767,7 @@
 
     andrew.addEventListener('click',    () => selectVoice('andrew'));
     alexandra.addEventListener('click', () => selectVoice('alexandra'));
+    hayley.addEventListener('click',    () => selectVoice('hayley'));
 
     // ── Feedback modal ──
     const feedbackOverlay  = document.getElementById('feedbackOverlay');
@@ -1909,15 +1935,23 @@
     const NARROW_BP = 680;
     const voiceEls = [...document.querySelectorAll('.voice')];
 
+    // Narrow: wrap into a 2×2 grid. Wide: single row.
+    function commitLayout(narrow) {
+      voices.style.flexDirection = 'row';
+      voices.style.flexWrap = narrow ? 'wrap' : 'nowrap';
+      voices.style.justifyContent = 'center';
+      voices.style.width = narrow ? '272px' : '';
+      voices.style.gap = narrow ? '32px 32px' : '48px';
+      voiceEls.forEach(v => v.classList.toggle('is-small', narrow));
+    }
+
     function applyLayout(narrow, animate) {
       if (animate) {
         // FIRST: snapshot current positions
         const rects = voiceEls.map(v => v.getBoundingClientRect());
 
         // LAST: commit new layout
-        voices.style.flexDirection = narrow ? 'column' : 'row';
-        voices.style.gap = narrow ? '32px' : '48px';
-        voiceEls.forEach(v => v.classList.toggle('is-small', narrow));
+        commitLayout(narrow);
 
         // INVERT + PLAY
         voiceEls.forEach((v, i) => {
@@ -1934,9 +1968,7 @@
           });
         });
       } else {
-        voices.style.flexDirection = narrow ? 'column' : 'row';
-        voices.style.gap = narrow ? '32px' : '48px';
-        voiceEls.forEach(v => v.classList.toggle('is-small', narrow));
+        commitLayout(narrow);
       }
     }
 
@@ -1951,10 +1983,10 @@
       }
     });
 
-    // ── Logo home link (event delegation — bulletproof against timing) ──
+    // ── Logo in voice state opens the rating modal ──
     document.addEventListener('click', (e) => {
       if (e.target.closest('#logoWrap') && document.body.classList.contains('voice-active')) {
-        returnToVoiceSelector();
+        showFeedbackModal();
       }
     });
   </script>
